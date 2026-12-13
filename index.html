@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Даулет Турарбек — проекты</title>
+<meta name="claude:search" content="Портфолио разработчика с тремя проектами: голосовой ИИ-ассистент Jarvis для Windows, музыкальный плеер для YouTube Music и SoundCloud, пиксельный питомец для рабочего стола. На главной живой пиксельный человечек гуляет по странице, у каждого проекта своя цветная полоса со скриншотами и отдельная страница с задачей, устройством и решениями.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="me" href="index.html"><i></i>Даулет Турарбек</a>
+  <nav aria-label="Проекты">
+    <a href="jarvis.html">Jarvis</a><a href="player.html">Плеер</a><a href="pet.html">Питомец</a>
+    <a href="https://github.com/daulet123z">GitHub</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Даулет Турарбек</h1>
+      <p class="lead">Пишу на <b>Python, Kotlin и JavaScript</b>. Здесь три моих проекта, которыми я сам пользуюсь каждый день: голосовой ассистент, музыкальный плеер и пиксельный сосед по рабочему столу. Все скриншоты сняты с моего ноутбука.</p>
+      <div class="act">
+        <a class="btn fill" href="#projects">Смотреть проекты</a>
+        <a class="btn" href="https://github.com/daulet123z">GitHub</a>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <img class="a" src="img/jarvis-chat.webp" alt="">
+      <img class="b" src="img/player-lyrics.webp" alt="">
+      <img class="c" src="img/player-mini.webp" alt="">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stage" id="stage" aria-label="Пиксельный питомец: нажмите, чтобы он прыгнул, или перетащите и бросьте"></div>
+  </div>
+  <div class="ground"></div>
+  <div class="wrap"><p class="hint">Это мой питомец из третьего проекта. Нажмите на него, и он прыгнет, а если схватить и бросить, полетит по дуге.</p></div>
+</section>
+
+<div id="projects"></div>
+
+<section class="band jarvis">
+  <div class="wrap">
+    <div class="txt">
+      <p class="kind">ИИ-ассистент для Windows · ноябрь–декабрь 2026</p>
+      <h2>J.A.R.V.I.S.</h2>
+      <p>Слышит «Джарвис», отвечает голосом и делает дела на ноутбуке: открывает программы, пишет в Word, читает почту. Ещё у него есть Telegram-бот для учёта расходов и приложение для часов Galaxy Watch.</p>
+      <div class="figs">
+        <div><b>135</b><span>коммитов</span></div>
+        <div><b>≈30 тыс.</b><span>строк Python и JS</span></div>
+        <div><b>700+</b><span>автотестов</span></div>
+      </div>
+      <div class="chips"><span>Python</span><span>Gemini API</span><span>WebView2</span><span>Cloudflare Workers</span><span>Kotlin · Wear OS</span></div>
+      <a class="btn" href="jarvis.html">Подробнее о Jarvis →</a>
+    </div>
+    <img class="shot" src="img/jarvis-chat.webp" alt="Окно Jarvis: светящийся шар слева, диалог с ассистентом справа" loading="lazy">
+  </div>
+</section>
+
+<section class="band player flip">
+  <div class="wrap">
+    <div class="txt">
+      <p class="kind">Музыкальный плеер · Windows и Android · декабрь 2026</p>
+      <h2>Music Player</h2>
+      <p>YouTube Music, SoundCloud и файлы с диска в одном окне. Плейлисты и лайки из обоих аккаунтов подтягиваются сами, тексты песен идут синхронно с музыкой. Этот же код работает и на телефоне.</p>
+      <div class="figs">
+        <div><b>64</b><span>коммита</span></div>
+        <div><b>2</b><span>платформы с общим ядром</span></div>
+        <div><b>156</b><span>автотестов</span></div>
+      </div>
+      <div class="chips"><span>Python</span><span>PySide6</span><span>libmpv</span><span>yt-dlp</span><span>Kotlin · Compose</span></div>
+      <a class="btn" href="player.html">Подробнее о плеере →</a>
+    </div>
+    <img class="shot" src="img/player-lyrics.webp" alt="Плеер: плейлист Retro Dark Fantasy и синхронный текст песни справа" loading="lazy">
+  </div>
+</section>
+
+<section class="band pet">
+  <div class="wrap">
+    <div class="txt">
+      <p class="kind">Питомец для рабочего стола · Python</p>
+      <h2>Cyber Pet</h2>
+      <p>Пиксельный человечек 16×16 живёт над панелью задач. Гуляет, спит, его можно схватить мышью и бросить. А когда вы включаете видео, он сам приносит диван с попкорном. Ещё он показывает ответы Claude Code из других окон.</p>
+      <div class="figs">
+        <div><b>1</b><span>файл кода</span></div>
+        <div><b>0</b><span>внешних библиотек</span></div>
+        <div><b>33</b><span>кадра в секунду</span></div>
+      </div>
+      <div class="chips"><span>Python</span><span>tkinter</span><span>Win32 API</span></div>
+      <a class="btn" href="pet.html">Подробнее о питомце →</a>
+    </div>
+    <img class="shot" src="img/pet-desktop.webp" alt="Питомец спит прямо на окне Jarvis над панелью задач, над ним буквы z" loading="lazy">
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>Как я работаю над проектами</h2>
+    <div class="cols">
+      <div><h3>Сначала план, потом код</h3><p>У каждой крупной функции есть свой план: что хочу получить, какие риски и что проверить руками после каждого этапа. У Jarvis таких планов девять, от голоса до разблокировки экрана с телефона.</p></div>
+      <div><h3>Самый рискованный кусок первым</h3><p>Перед Android-версией плеера я сначала проверил, запустится ли yt-dlp на телефоне без JS-движка. Если бы не запустился, я поменял бы подход, пока ничего лишнего ещё не написано.</p></div>
+      <div><h3>Маленькие коммиты и тесты</h3><p>Один этап — один коммит, и после него тесты должны остаться зелёными. В Jarvis больше 700 автотестов, включая проверку собранного .exe на чистой папке.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>Даулет Турарбек, 2026</span>
+  <span>Код: <a href="https://github.com/daulet123z">github.com/daulet123z</a></span>
+</div></footer>
+
+<script src="pet.js"></script>
+<script>{ createPet(document.getElementById("stage"), {scale: 5, startX: 60}); }</script>
+</body>
+</html>

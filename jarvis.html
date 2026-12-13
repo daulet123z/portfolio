@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.A.R.V.I.S. — голосовой ассистент</title>
+<meta name="claude:search" content="Страница проекта J.A.R.V.I.S.: голосовой ИИ-ассистент для Windows на Gemini с Telegram-ботом и приложением для часов. Тёмно-синий первый экран со скриншотом, ниже задача, возможности, схема работы, интересные инженерные решения, цифры и галерея экранов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="jarvis">
+<header class="top"><div class="wrap">
+  <a class="me" href="index.html"><i></i>Даулет Турарбек</a>
+  <nav aria-label="Проекты">
+    <a href="jarvis.html" aria-current="page">Jarvis</a><a href="player.html">Плеер</a><a href="pet.html">Питомец</a>
+    <a href="https://github.com/daulet123z">GitHub</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <a class="back" href="index.html">← Все проекты</a>
+    <h1>J.A.R.V.I.S.</h1>
+    <p class="lead">Голосовой ассистент для Windows на Google Gemini. Слышит «Джарвис», отвечает голосом и сам делает дела на ноутбуке, а когда ноутбука под рукой нет, отвечает через Telegram или с часов.</p>
+    <dl class="meta">
+      <div><dt>Сроки</dt><dd>Ноябрь–декабрь 2026, в работе</dd></div>
+      <div><dt>Роль</dt><dd>Всё сам: идея, код, интерфейс, тесты, сборка</dd></div>
+      <div><dt>Стек</dt><dd>Python, Gemini API, pywebview + WebView2, Edge TTS, Cloudflare Workers + D1, Kotlin (Wear OS)</dd></div>
+      <div><dt>Код</dt><dd>Репозиторий закрытый. Готовую сборку раздаю друзьям вместе с обновлениями</dd></div>
+    </dl>
+    <img class="big zoom" src="img/jarvis-chat.webp" alt="Главное окно Jarvis: шар-индикатор состояния и диалог">
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split">
+    <h2>Задача</h2>
+    <div class="body">
+      <p>Обычные чат-боты отвечают, но ничего не делают. Мне хотелось ассистента, который <b class="mark">действует</b>: открывает нужные программы, записывает текст в Word, проверяет почту, ставит громкость и блокирует экран, причём голосом и из любой программы.</p>
+      <p>Вторая часть задачи — учёт денег. Записывать траты в таблицу лень, поэтому их можно наговорить боту в Telegram или часам на руке, а Jarvis покажет сводку с графиками.</p>
+      <p class="note">Ассистент работает на слабом ноутбуке с i3-7020U, поэтому за скоростью отклика и нагрузкой приходилось следить отдельно.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Что умеет</h2>
+    <div class="feat">
+      <div><h3>Голос и чат</h3><p>Слово «Джарвис» без нажатия кнопок или быстрый вызов по Ctrl+Shift+Space поверх любого окна. Шар показывает, что он сейчас делает: слушает, думает или говорит.</p></div>
+      <div><h3>Действия на ПК</h3><p>Открывает и закрывает программы, меняет громкость, блокирует экран. Пишет текст в Блокнот, Word, Excel и VS Code и сохраняет файлы.</p></div>
+      <div><h3>Свои команды</h3><p>Фраза превращается в действие: «рабочий режим» открывает VS Code и GitHub. Команды можно создать и проверить прямо в окне, без кода.</p></div>
+      <div><h3>Почта и поиск</h3><p>Читает входящие письма в Gmail, ищет свежие новости, погоду, курсы валют и любые факты в сети.</p></div>
+      <div><h3>Telegram-бот</h3><p>«Кофе 500» записывается в расходы, голосовые расшифровывает Whisper. Сводки за день, неделю и месяц, выгрузка в CSV, оценка КБЖУ по фото еды.</p></div>
+      <div><h3>Часы Galaxy Watch</h3><p>Нажал кнопку, сказал, и ответ появился на экране часов. Если окно Jarvis открыто, отвечает полный Jarvis, если закрыто — бот.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Как устроено</h2>
+    <div class="flow">
+      <div><b>Часы или Telegram</b><span>голос или текст уходит боту по HTTPS</span></div><i>→</i>
+      <div><b>Бот в Cloudflare</b><span>Whisper переводит голос в текст, расходы пишутся в базу D1</span></div><i>→</i>
+      <div><b>Агент на ноутбуке</b><span>сам забирает задания у бота, входящие порты не нужны</span></div><i>→</i>
+      <div><b>Jarvis + Gemini</b><span>модель выбирает инструмент: программа, файл, почта, поиск</span></div><i>→</i>
+      <div><b>Ответ</b><span>голосом на ноутбуке, текстом в Telegram или на часах</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Интересные решения</h2>
+    <div class="cases">
+      <article><h3>Ноутбук без открытых портов</h3><p>Часы общаются только с ботом, а ноутбук сам спрашивает у него задания исходящими запросами. Так всё работает и дома, и в чужой сети, и <b>на ноутбуке не нужно открывать порт наружу</b>.</p></article>
+      <article><h3>Бесплатный лимит на нескольких людей</h3><p>Друзья пользуются тем же ботом на бесплатном Cloudflare, где 100 000 запросов в сутки. Постоянные опросы одного ноутбука съедали до 60 тысяч, поэтому <b>первым этапом я убрал постоянные опросы</b>, а уже потом подключал новых людей.</p></article>
+      <article><h3>Разблокировка экрана с телефона</h3><p>Обычная программа не может вводить текст на экране блокировки. Для этого есть отдельная служба от имени SYSTEM на рабочем столе входа. <b>PIN зашифрован средствами Windows (DPAPI)</b> и никогда не уходит в бот: кнопка в Telegram передаёт только команду.</p></article>
+      <article><h3>Опасные команды с подтверждением</h3><p>Выключить ноутбук с часов или из Telegram можно только нажатием «Да», голосом нельзя. С телефона разрешён только белый список действий, а команда ждёт ноутбук 20 секунд и потом отменяется.</p></article>
+      <article><h3>Обновления для друзей</h3><p>Скрипт собирает архив для друга и проверяет, что в нём нет моих ключей и личных данных. Обновление проверяется на настоящей сборке: копия во временной папке, поддельный бот, замена файла и перезапуск.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>В цифрах</h2>
+    <div class="nums">
+      <div><b>135</b><span>коммитов с 5 ноября</span></div>
+      <div><b>≈21 тыс.</b><span>строк Python</span></div>
+      <div><b>≈9 тыс.</b><span>строк JS в облачной части</span></div>
+      <div><b>739</b><span>автотестов: 413 на Python, 326 у бота</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="galnav"><h2>Экраны</h2><div><button class="prev" type="button" aria-label="Назад">←</button><button class="nxt" type="button" aria-label="Вперёд">→</button></div></div>
+    <div class="gal">
+      <figure><img class="zoom" src="img/jarvis-chat.webp" alt="Чат с Jarvis" loading="lazy"><figcaption>Чат. Ответы с разметкой, переписка сохраняется между запусками, шар слева показывает состояние.</figcaption></figure>
+      <figure><img class="zoom" src="img/jarvis-commands.webp" alt="Экран своих команд" loading="lazy"><figcaption>Свои команды: название, фразы активации, действие и то, что Jarvis скажет в ответ. Кнопка «Тест» запускает команду сразу.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<a class="next player" href="player.html"><div class="wrap"><span>Следующий проект</span><b>Music Player →</b></div></a>
+</main>
+
+<footer><div class="wrap">
+  <span>Даулет Турарбек, 2026</span>
+  <span>Код: <a href="https://github.com/daulet123z">github.com/daulet123z</a></span>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Pet — питомец для рабочего стола</title>
+<meta name="claude:search" content="Страница проекта Cyber Pet: пиксельный человечек 16×16 для рабочего стола Windows на Python и tkinter. Терракотовый первый экран с живым питомцем, которого можно кликать, бросать мышью, усыплять и усадить смотреть кино на диване с попкорном. Ниже задача, возможности и решения.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.phero .demo{background:color-mix(in srgb,#fff 18%,transparent);margin-top:0;border-radius:14px 14px 0 0;padding:18px 18px 0}
+.phero .demo .ctrls .btn{border-color:#1b1b2f;color:#1b1b2f}
+.phero .demo .ctrls .btn:hover{background:#1b1b2f;color:#d97757}
+.phero .demo .stage{height:300px}
+.phero .ground{border-color:#1b1b2f}
+.sprites{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;margin-top:36px}
+.sprites figure{margin:0;background:var(--soft);border-radius:10px;padding:14px 10px 10px;text-align:center}
+.sprites canvas{width:64px;height:64px;image-rendering:pixelated;display:block;margin:0 auto 8px}
+.sprites figcaption{font-size:13px;color:var(--mute)}
+pre{background:var(--soft);border-radius:10px;padding:16px 18px;font:14px/1.5 "JetBrains Mono",monospace;margin:20px 0 0}
+</style>
+</head>
+<body class="pet">
+<header class="top"><div class="wrap">
+  <a class="me" href="index.html"><i></i>Даулет Турарбек</a>
+  <nav aria-label="Проекты">
+    <a href="jarvis.html">Jarvis</a><a href="player.html">Плеер</a><a href="pet.html" aria-current="page">Питомец</a>
+    <a href="https://github.com/daulet123z">GitHub</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <a class="back" href="index.html">← Все проекты</a>
+    <h1>Cyber Pet</h1>
+    <p class="lead">Пиксельный человечек, который живёт поверх всех окон и гуляет над панелью задач. Смотрит с вами кино, напоминает размяться и показывает, когда Claude Code закончил отвечать в другом окне.</p>
+    <dl class="meta">
+      <div><dt>Платформа</dt><dd>Windows, запуск двойным кликом</dd></div>
+      <div><dt>Роль</dt><dd>Всё сам: персонаж, анимации, физика</dd></div>
+      <div><dt>Стек</dt><dd>Python 3 и tkinter, Win32 API через ctypes</dd></div>
+      <div><dt>Код</dt><dd>Один файл <code>cyber_pet.pyw</code>, 1311 строк</dd></div>
+    </dl>
+    <div class="demo">
+      <div class="ctrls">
+        <button class="btn" type="button" data-a="wave">Помахать</button>
+        <button class="btn" type="button" data-a="dance">Потанцевать</button>
+        <button class="btn" type="button" data-a="sleep">Поспать</button>
+        <button class="btn" type="button" data-a="cinema">Кино</button>
+      </div>
+      <div class="stage" id="stage" aria-label="Живой питомец: нажмите, чтобы он прыгнул, или перетащите и бросьте"></div>
+    </div>
+  </div>
+  <div class="ground"></div>
+</section>
+
+<section class="sec">
+  <div class="wrap split">
+    <h2>Задача</h2>
+    <div class="body">
+      <p>Я часто запускаю Claude Code в нескольких окнах и постоянно переключаюсь проверить, не закончил ли он. Хотелось, чтобы <b class="mark">кто-то сам сказал</b>, что ответ готов.</p>
+      <p>Так появился маленький сосед на рабочем столе: он подпрыгивает и показывает начало ответа в облачке. А раз уж он живёт на экране, пусть будет живым: гуляет, спит, пугается, когда его берут мышью, и просит размяться.</p>
+      <p class="note">Условие для себя: никаких зависимостей. Только Python со стандартным tkinter, чтобы питомец запускался на любом компьютере двойным кликом.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Что умеет</h2>
+    <div class="feat">
+      <div><h3>Живёт сам</h3><p>Гуляет и стоит, оглядывается, иногда танцует или здоровается. Засыпает, а проснувшись, потягивается, зевает и говорит «доброе утро!».</p></div>
+      <div><h3>Физика</h3><p>Ходит с разгоном и торможением. Его можно схватить и бросить: летит по дуге, отскакивает от земли и краёв экрана, после приземления жмурится <code>&gt;_&lt;</code>.</p></div>
+      <div><h3>Смотрит кино</h3><p>Если где-то дольше 3 секунд играет видео, убегает за край экрана, возвращается с диваном и попкорном и жуёт, пока вы смотрите.</p></div>
+      <div><h3>Ответы Claude Code</h3><p>Каждые 2 секунды проверяет транскрипты чатов и показывает начало финального ответа с названием проекта. Всё читается локально.</p></div>
+      <div><h3>Заботится</h3><p>Раз в 50 минут подпрыгивает и просит встать и размяться. На клик отвечает одной из 24 фраз про пароли, Codeforces и бэкапы.</p></div>
+      <div><h3>Облачко</h3><p>Появляется с пружинкой и печатает текст. Полоска показывает, сколько ему висеть, а время зависит от длины текста.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Интересные решения</h2>
+    <div class="cases">
+      <article><h3>Как понять, что идёт видео</h3><p>Читать экран или звук не хотелось. Оказалось, что любой видеоплеер во время воспроизведения просит Windows не гасить экран: <b>флаг <code>ES_DISPLAY_REQUIRED</code></b>. Питомец раз в секунду проверяет этот флаг. Музыка его не ставит, а пауза снимает. Запасной признак — заголовок окна с видеосайтом.</p></article>
+      <article><h3>Только финальные ответы</h3><p>В транскриптах Claude Code много промежуточных сообщений и ответов сабагентов. Питомец отбирает <b>только последний ответ хода</b> и не показывает то, что было написано до его запуска.</p></article>
+      <article><h3>Спрайты из текста</h3><p>Каждый кадр — сетка 16×16 из символов: <code>.</code> прозрачно, <code>b</code> тело, <code>k</code> глаза. Новые позы делаются заплатками поверх базового кадра, а соседние пиксели склеиваются в полоски, чтобы рисовать меньше прямоугольников.</p></article>
+      <article><h3>Прозрачное окно на tkinter</h3><p>Окно без рамки заливается цветом <code>#010203</code>, и Windows делает этот цвет прозрачным. Над персонажем оставлено место под облачко, а координаты считаются с учётом масштаба экрана.</p></article>
+    </div>
+    <pre aria-label="Фрагмент кода спрайта">BASE = [
+    ...
+    "..bbbbbbbbbbbb..",
+    ".bbkkbbbbbbkkbb.",   # глаза 2×2
+    ".bbkkbbbbbbkkbb.",
+    ...
+    "..bb.bb..bb.bb..",   # четыре ножки
+]
+EYES_HAPPY = {7: ".bbbkbbbbbbkbbb.", 8: ".bbkbkbbbbkbkbb."}   # довольные ^ ^</pre>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Все позы</h2>
+    <div class="sprites" id="sprites"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split">
+    <h2>В жизни</h2>
+    <div class="body">
+      <p>Так он выглядит на моём рабочем столе: уснул прямо на окне Jarvis, над панелью задач.</p>
+      <img class="inline zoom" src="img/pet-desktop.webp" alt="Питомец спит на окне Jarvis над панелью задач" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<a class="next jarvis" href="jarvis.html"><div class="wrap"><span>Следующий проект</span><b>J.A.R.V.I.S. →</b></div></a>
+</main>
+
+<footer><div class="wrap">
+  <span>Даулет Турарбек, 2026</span>
+  <span>Код: <a href="https://github.com/daulet123z">github.com/daulet123z</a></span>
+</div></footer>
+<script src="pet.js"></script>
+<script src="site.js"></script>
+<script>
+{
+  const pet = createPet(document.getElementById("stage"), {scale: 6, startX: 80});
+  for (const b of document.querySelectorAll("[data-a]")) b.addEventListener("click", () => pet[b.dataset.a]());
+  const names = {stand: "стоит", step_a: "шаг", look: "смотрит", fall: "падает", sleep: "спит", wave_a: "машет",
+    alarm_a: "испугался", yawn: "зевает", dance_a: "танцует", sit: "смотрит кино", sit_toss: "бросает попкорн", sit_chew: "жуёт"};
+  const box = document.getElementById("sprites");
+  box.innerHTML = Object.entries(names).map(([k, v]) => `<figure><canvas width="16" height="16" data-s="${k}"></canvas><figcaption>${v}</figcaption></figure>`).join("");
+  for (const c of box.querySelectorAll("canvas")) {
+    const rows = PET_SPRITES[c.dataset.s], x = c.getContext("2d");
+    rows.forEach((l, r) => [...l].forEach((ch, i) => { if (ch !== ".") { x.fillStyle = ch === "b" ? "#d97757" : "#000"; x.fillRect(i, r, 1, 1); } }));
+  }
+}
+</script>
+</body>
+</html>

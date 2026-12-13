@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Player — личный плеер</title>
+<meta name="claude:search" content="Страница проекта Music Player: личный музыкальный плеер для Windows и Android с YouTube Music, SoundCloud и локальными файлами. Чёрный первый экран со скриншотом плеера, ниже задача, возможности, этапы Android-версии, инженерные решения, цифры и галерея экранов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="player">
+<header class="top"><div class="wrap">
+  <a class="me" href="index.html"><i></i>Даулет Турарбек</a>
+  <nav aria-label="Проекты">
+    <a href="jarvis.html">Jarvis</a><a href="player.html" aria-current="page">Плеер</a><a href="pet.html">Питомец</a>
+    <a href="https://github.com/daulet123z">GitHub</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <a class="back" href="index.html">← Все проекты</a>
+    <h1>Music Player</h1>
+    <p class="lead">Личный музыкальный плеер: YouTube Music, SoundCloud и файлы с диска в одном окне. Плейлисты и лайки из обоих аккаунтов подтягиваются сами. Есть версия для Android на том же Python-ядре.</p>
+    <dl class="meta">
+      <div><dt>Сроки</dt><dd>Декабрь 2026: ПК-версия за неделю, затем Android</dd></div>
+      <div><dt>Роль</dt><dd>Всё сам: от первого звука из консоли до виджета на телефоне</dd></div>
+      <div><dt>Стек</dt><dd>Python, PySide6, libmpv, ytmusicapi, yt-dlp · Kotlin, Jetpack Compose, Media3, Chaquopy</dd></div>
+      <div><dt>Код</dt><dd><a href="https://github.com/daulet123z/music-player">github.com/daulet123z/music-player</a></dd></div>
+    </dl>
+    <img class="big zoom" src="img/player-lyrics.webp" alt="Плеер: плейлист SoundCloud и синхронный текст песни">
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split">
+    <h2>Задача</h2>
+    <div class="body">
+      <p>Моя музыка лежит в трёх местах: часть в YouTube Music, часть в SoundCloud, часть файлами на диске. Официальные клиенты — это две вкладки браузера, реклама и разные очереди.</p>
+      <p>Хотелось <b class="mark">одного лёгкого плеера</b>, где поиск идёт сразу по двум площадкам, плейлисты из аккаунтов появляются сами, а очередь, лайки, эквалайзер и текст песни общие для всего.</p>
+      <p class="note">Потом захотелось того же на телефоне, но без переписывания: код площадок должен быть один на ПК и на Android.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Что умеет</h2>
+    <div class="feat">
+      <div><h3>Две площадки и диск</h3><p>Поиск песен, исполнителей, альбомов и видео в YouTube Music и SoundCloud. Страницы исполнителей, радио по треку и по исполнителю.</p></div>
+      <div><h3>Аккаунты</h3><p>Плейлисты и лайки синхронизируются в обе стороны. Вход хранится зашифрованным средствами Windows (DPAPI), а на телефон передаётся по QR-коду.</p></div>
+      <div><h3>Тексты песен</h3><p>Синхронный текст с плавной прокруткой, сдвиг ±0,5 с, если текст отстаёт. Текущие строки можно вывести на рабочий стол как виджет.</p></div>
+      <div><h3>Звук</h3><p>Эквалайзер на 10 полос с пресетами, выравнивание громкости треков и плавный переход между песнями.</p></div>
+      <div><h3>Windows</h3><p>Мини-плеер поверх окон по Ctrl+M, карточка «Сейчас играет» в системе, медиаклавиши и значок в трее.</p></div>
+      <div><h3>Офлайн</h3><p>Треки и целые плейлисты можно скачать. На телефоне скачанное играет без сети, в том числе HLS-потоки SoundCloud.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Путь Android-версии</h2>
+    <div class="flow">
+      <div><b>A0–A1</b><span>пустое приложение на телефоне, затем Python-код площадок внутри APK</span></div><i>→</i>
+      <div><b>A2</b><span>общее ядро: те же модули, свой шифр через Android Keystore</span></div><i>→</i>
+      <div><b>A3–A4</b><span>интерфейс на Compose и игра в фоне через Media3</span></div><i>→</i>
+      <div><b>A5–A9</b><span>исполнители, вход по QR, библиотека, офлайн, тексты</span></div><i>→</i>
+      <div><b>A10–A11</b><span>эквалайзер, кроссфейд и виджет на главный экран</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Интересные решения</h2>
+    <div class="cases">
+      <article><h3>Самый большой риск проверил первым</h3><p>Для YouTube yt-dlp обычно нужен JS-движок, а под Android готового нет. Прежде чем рисовать экраны, я запустил поиск и получение потока прямо на телефоне. Оказалось, что <b>yt-dlp сам выбирает клиент YouTube без JS-задач</b>: поиск занимает 2,3 с, ссылка на поток — 1,3 с.</p></article>
+      <article><h3>Один код на ПК и телефоне</h3><p>От Windows зависели только хранилище входа и движок mpv. Хранилищу я сделал подменяемый шифр: <b>DPAPI на ПК и AES-256-GCM с ключом в Android Keystore</b> на телефоне. Остальной Python-код попадает в APK без изменений.</p></article>
+      <article><h3>Быстрый старт</h3><p>Обложки загружаются только для видимых строк, а тяжёлый yt-dlp импортируется лениво, в момент первого запроса. Поэтому окно открывается быстро даже с очередью больше чем на тысячу треков.</p></article>
+      <article><h3>Вход в SoundCloud</h3><p>SoundCloud перешёл на короткоживущие JWT-токены. Плеер обновляет их сам, а вход можно вставить даже копией запроса из DevTools или cURL.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>В цифрах</h2>
+    <div class="nums">
+      <div><b>64</b><span>коммита за 6 дней</span></div>
+      <div><b>≈9 тыс.</b><span>строк Python</span></div>
+      <div><b>≈3,9 тыс.</b><span>строк Kotlin</span></div>
+      <div><b>156</b><span>автотестов</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="galnav"><h2>Экраны</h2><div><button class="prev" type="button" aria-label="Назад">←</button><button class="nxt" type="button" aria-label="Вперёд">→</button></div></div>
+    <div class="gal">
+      <figure><img class="zoom" src="img/player-playlist.webp" alt="Плейлист из аккаунта SoundCloud" loading="lazy"><figcaption>Плейлист, подтянутый из аккаунта SoundCloud: можно играть, перемешать или скачать весь целиком.</figcaption></figure>
+      <figure><img class="zoom" src="img/player-lyrics.webp" alt="Плейлист и текст песни" loading="lazy"><figcaption>Справа очередь и синхронный текст. Кнопки внизу сдвигают текст на полсекунды, если он отстаёт.</figcaption></figure>
+      <figure class="sm"><img class="zoom" src="img/player-eq.webp" alt="Окно эквалайзера" loading="lazy"><figcaption>Эквалайзер на 10 полос. Если поднять полосы, общая громкость сама немного опускается, чтобы звук не хрипел.</figcaption></figure>
+      <figure class="sm"><img class="zoom" src="img/player-mini.webp" alt="Мини-плеер" loading="lazy"><figcaption>Мини-плеер поверх всех окон, открывается по Ctrl+M или кликом по значку в трее.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<a class="next pet" href="pet.html"><div class="wrap"><span>Следующий проект</span><b>Cyber Pet →</b></div></a>
+</main>
+
+<footer><div class="wrap">
+  <span>Даулет Турарбек, 2026</span>
+  <span>Код: <a href="https://github.com/daulet123z">github.com/daulet123z</a></span>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
